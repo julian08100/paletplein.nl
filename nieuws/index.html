@@ -681,6 +681,121 @@ Binnen elke groep maak je de volgende elementen:
 
 
 
+
+
+<div id="paletplein-wrapped-2026" class="wp-block-group news-article blue-theme has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<figure class="wp-block-image size-full news-image-block"><img loading="lazy" decoding="async" src="https://paletplein.nl/wp-content/uploads/2025/04/Paletplein-5-2048x1365.jpg" alt="Paletplein Wrapped 2026" class="wp-image-paletplein" /></figure>
+<p class="news-title-block">🎧 2026 Paletplein Wrapped: welke winkel stond bij jou op nummer 1?</p>
+<p class="news-text-block">Het jaar zit er bijna op! Tijd om terug te blikken: bij welke winkel op het Paletplein kwam jij in 2026 het vaakst binnen? Stem en ontdek jouw eigen Wrapped. 🥳</p>
+<p class="news-subtext-block">13 december 2026</p>
+<div class="wp-block-group news-full-text-block has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<p>Even snel een brood halen, een nieuwe afspraak bij de kapper of toch weer iets lekkers meenemen voor het avondeten: veel van ons kwamen dit jaar heel wat keren op het Paletplein. 🛍️</p>
+<p><strong>Kies hieronder de winkel die jij in 2026 het vaakst hebt bezocht:</strong></p>
+<div class="ppw-shops" role="group" aria-label="Kies je winkel"></div>
+<p><strong>Hoe vaak ongeveer?</strong></p>
+<div class="ppw-freq" role="group" aria-label="Hoe vaak"></div>
+<p><button type="button" class="ppw-main" disabled>Kies eerst een winkel en hoe vaak</button></p>
+<div class="ppw-result" hidden aria-live="polite">
+<p class="ppw-label">JOUW PALETPLEIN WRAPPED 2026</p>
+<p class="ppw-winner"></p>
+<p class="ppw-story"></p>
+<p class="ppw-status"></p>
+<p><textarea class="ppw-text" readonly rows="2" aria-label="Jouw reactie voor Facebook"></textarea></p>
+<p><button type="button" class="ppw-copy">📋 Kopieer mijn reactie</button> <a class="ppw-fb" href="https://www.facebook.com/Paletplein/" target="_blank" rel="noopener">Naar onze Facebookpagina →</a></p>
+</div>
+<p>Laat ook in een reactie op Facebook weten welke winkel jouw nummer 1 was, en waarom. 💬</p>
+<p>Alle ondernemers van het Paletplein bedanken je voor je bezoek dit jaar. Tot in 2027! 🎉</p>
+</div>
+<style>
+#paletplein-wrapped-2026 .ppw-shops,#paletplein-wrapped-2026 .ppw-freq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#paletplein-wrapped-2026 button,#paletplein-wrapped-2026 .ppw-fb{font:inherit;color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+#paletplein-wrapped-2026 button[aria-pressed="true"]{background:#ffd54a;border-color:#ffd54a;color:#14213d;font-weight:700}
+#paletplein-wrapped-2026 button:disabled{opacity:.5;cursor:default}
+#paletplein-wrapped-2026 .ppw-result{border:3px solid #ffd54a;border-radius:18px;padding:20px;text-align:center;margin:16px 0}
+#paletplein-wrapped-2026 .ppw-label{letter-spacing:2px;font-size:.8em;font-weight:700}
+#paletplein-wrapped-2026 .ppw-winner{font-size:2em;font-weight:800;line-height:1.15;margin:8px 0}
+#paletplein-wrapped-2026 .ppw-text{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid #ccc;background:#fff;color:#14213d}
+</style>
+<script>
+(function () {
+  // Optioneel: stemmen tellen via Google Forms. Laat leeg om alleen via Facebook te stemmen.
+  var FORM_URL = "";   // eindigt op /formResponse
+  var FORM_FIELD = ""; // bijv. "entry.123456789"
+  var SHOPS = ["AC-AP", "Afhaalcentrum Welkom", "Albert Heijn", "Aldi", "ASM West", "Bakkerij Floor van Lieshout", "Beauty Center Annabell", "Broodje Palet & Meer", "Budoshop TeeJooS", "De Haas Opticien", "Dodeka ink", "Domino’s", "Eethuis Paletplein", "Kapper013", "Kleding Atelier Palet", "Kokky’s Kappers", "Pets Place", "Rijwielhandel Ton van de Klundert", "Snackbar Paletplein", "Speciaalzaak ’t Kaaspalet", "T’Ons Salon", "Thelma’s Toko", "Trekpleister", "Warszawa"];
+  var FREQ = [
+    ["Een paar keer", "Niet vaak, wel raak. ✨"],
+    ["Elke maand", "Een vaste afspraak in je agenda. 📅"],
+    ["Elke week", "Jij bent een echte stamgast! 🏆"],
+    ["Bijna elke dag", "Ze kennen je bestelling waarschijnlijk al uit hun hoofd. 😄"]
+  ];
+  var root = document.getElementById("paletplein-wrapped-2026");
+  var q = function (s) { return root.querySelector(s); };
+  var shop = null, freq = null;
+  var main = q(".ppw-main");
+  function voted() { try { return localStorage.getItem("ppw2026") === "1"; } catch (e) { return false; } }
+  function update() {
+    var ready = false;
+    if (shop !== null) { if (freq !== null) { ready = true; } }
+    main.disabled = !ready;
+    main.textContent = ready ? "🎁 Toon mijn Wrapped" : "Kies eerst een winkel en hoe vaak";
+    q(".ppw-result").hidden = true;
+  }
+  function fill(box, labels, pick) {
+    labels.forEach(function (label, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(box.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        pick(i);
+        update();
+      });
+      box.appendChild(b);
+    });
+  }
+  fill(q(".ppw-shops"), SHOPS, function (i) { shop = SHOPS[i]; });
+  fill(q(".ppw-freq"), FREQ.map(function (f) { return f[0]; }), function (i) { freq = i; });
+  main.addEventListener("click", function () {
+    var status = "Je stem telt mee zodra je hem als reactie op Facebook plaatst.";
+    if (FORM_URL) {
+      if (voted()) {
+        status = "Je had op dit apparaat al gestemd.";
+      } else {
+        var data = new URLSearchParams();
+        data.append(FORM_FIELD, shop);
+        fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data }).catch(function () {});
+        try { localStorage.setItem("ppw2026", "1"); } catch (e) {}
+        status = "Bedankt voor je stem! 🗳️";
+      }
+    }
+    q(".ppw-winner").textContent = shop;
+    q(".ppw-story").textContent = FREQ[freq][1];
+    q(".ppw-status").textContent = status;
+    q(".ppw-text").value = "Mijn Paletplein Wrapped 2026: " + shop + " stond bij mij op nummer 1! 🏆";
+    q(".ppw-copy").textContent = "📋 Kopieer mijn reactie";
+    q(".ppw-result").hidden = false;
+  });
+  q(".ppw-copy").addEventListener("click", function () {
+    var t = q(".ppw-text");
+    var done = function () { q(".ppw-copy").textContent = "✅ Gekopieerd!"; };
+    var manual = function () { t.focus(); t.select(); q(".ppw-copy").textContent = "Selecteer en kopieer de tekst"; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(t.value).then(done, manual); } else { manual(); }
+  });
+})();
+</script>
+</div>
+
+
+
+
+
+
+		
+
+
+
 <div id="pakjesavond-2026" class="wp-block-group news-article blue-theme has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
 <figure class="wp-block-image size-full news-image-block"><img loading="lazy" decoding="async" src="https://paletplein.nl/wp-content/uploads/2026/De_leukste_zak_van_Sinterklaas.png" alt="De leukste zak van Sinterklaas op het Paletplein" class="wp-image-paletplein" /></figure>
 <p class="news-title-block">🎁 Fijne pakjesavond vanuit het Paletplein!</p>
